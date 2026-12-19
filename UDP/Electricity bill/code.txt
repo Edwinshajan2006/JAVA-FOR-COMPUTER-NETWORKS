@@ -1,0 +1,90 @@
+
+import java.net.*;
+
+class Server {
+    public static void main(String args[]) throws Exception {
+
+        DatagramSocket ds = new DatagramSocket(5000);
+
+        byte[] receive = new byte[1024];
+        DatagramPacket dp = new DatagramPacket(receive, receive.length);
+
+        System.out.println("Server waiting...");
+        ds.receive(dp);
+
+        String data = new String(dp.getData(), 0, dp.getLength());
+        int units = Integer.parseInt(data);
+
+        double amount;
+
+        if (units <= 100)
+            amount = units * 10;
+        else if (units <= 200)
+            amount = 100 * 10 + (units - 100) * 20;
+        else
+            amount = 100 * 10 + 100 * 20 + (units - 200) * 30;
+
+        String result = String.valueOf(amount);
+        byte[] send = result.getBytes();
+
+        DatagramPacket sp = new DatagramPacket(
+            send, send.length, dp.getAddress(), dp.getPort()
+        );
+
+        ds.send(sp);
+
+        System.out.println("Units consumed: " + units);
+        System.out.println("Bill amount: Rs. " + amount);
+
+        ds.close();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+import java.net.*;
+import java.util.Scanner;
+
+class Client {
+    public static void main(String args[]) throws Exception {
+
+        DatagramSocket ds = new DatagramSocket();
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of units consumed: ");
+        int units = sc.nextInt();
+
+        String data = String.valueOf(units);
+        byte[] send = data.getBytes();
+
+        InetAddress ip = InetAddress.getByName("localhost");
+
+        DatagramPacket dp = new DatagramPacket(
+            send, send.length, ip, 5000
+        );
+
+        ds.send(dp);
+
+        byte[] receive = new byte[1024];
+
+        DatagramPacket rp = new DatagramPacket(receive, receive.length);
+
+        ds.receive(rp);
+
+        String result = new String(rp.getData(), 0, rp.getLength());
+
+        System.out.println("Electricity Bill: Rs. " + result);
+
+        ds.close();
+    }
+}
