@@ -10,7 +10,7 @@ import java.util.Scanner;
 /*
  * UDP client and server for checking Armstrong numbers.
  *
- * Server: java Armstrong server
+ * Server: java Armstrong server 2
  * Client: java Armstrong client [server-host]
  */
 public class Armstrong {
