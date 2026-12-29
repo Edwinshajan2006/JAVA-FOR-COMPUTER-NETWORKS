@@ -7,6 +7,7 @@ public class Client{
         Socket s=new Socket("localhost",5000);
         DataInputStream dis=new DataInputStream(s.getInputStream());
         DataOutputStream dos=new DataOutputStream(s.getOutputStream());
+
         Scanner sc=new Scanner(System.in);
         Random r=new Random();
 
@@ -14,7 +15,7 @@ public class Client{
         int n=sc.nextInt();
 
         int a[][]=new int[n][n];
-        System.out.println("Generated Matrix is : \n");
+        
         for (int i=0;i<n;i++){
             for (int j=0;j<n;j++){
                 a[i][j]=r.nextInt(11);
